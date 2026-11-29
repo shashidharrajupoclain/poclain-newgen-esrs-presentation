@@ -419,7 +419,7 @@
   }
 
   // ============================================================
-  // SLIDE 2 (Screen 2): 3D NEW!GEN HUB (+106, +20, +50 M€ + RAYCAST)
+  // SLIDE 2 (Screen 2): 3D NEW!GEN HUB (3 BUSINESS AXES + RAYCAST)
   // ============================================================
   function createHubScene() {
     var container = document.getElementById('three-slide-2');
@@ -460,15 +460,15 @@
     hubGroup.add(hubCoreLabel);
 
     // Business Axes Towers:
-    // Axis 1: +106 M€ (Gold)
-    // Axis 2: +20 M€ (Green)
-    // Axis 3: +50 M€ (Blue)
-    var maxVal = 106;
+    // Axis 1: Core Growth (Gold)
+    // Axis 2: Value Upgrade (Green)
+    // Axis 3: New Horizons (Blue)
+    var maxVal = 100;
     var maxH = 2.4;
     var axesData = [
-      { id: 1, name: 'Axis 1 · Volumes', value: '+106 M€', raw: 106, color: C.gold, hex: '#C99A1B', x: -1.35 },
-      { id: 2, name: 'Axis 2 · Value', value: '+20 M€', raw: 20, color: C.green, hex: '#2E8B57', x: 0.0 },
-      { id: 3, name: 'Axis 3 · Diversif.', value: '+50 M€', raw: 50, color: C.blue, hex: '#3A7BD5', x: 1.35 }
+      { id: 1, name: 'Axis 1 · Volumes', value: 'Core Growth', raw: 92, color: C.gold, hex: '#C99A1B', x: -1.35 },
+      { id: 2, name: 'Axis 2 · Value', value: 'Value Upgrade', raw: 48, color: C.green, hex: '#2E8B57', x: 0.0 },
+      { id: 3, name: 'Axis 3 · Diversif.', value: 'New Horizons', raw: 68, color: C.blue, hex: '#3A7BD5', x: 1.35 }
     ];
 
     var towerMeshes = [];

@@ -300,7 +300,7 @@
     var titles = [
       'Title: Strategy to ESRS',
       'I — Poclain Hydraulics Profile',
-      'II — NEW!GEN 2030 (+176 M€)',
+      'II — NEW!GEN 2030 (6 Axes)',
       'III — Activities & CSR Initiatives',
       'IV — Dashboard KPI (GHG, Energy, Social)',
       'V — ESRS Alignment & Roadmap',
