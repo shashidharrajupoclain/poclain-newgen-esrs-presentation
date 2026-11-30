@@ -19,9 +19,9 @@
     var tl = window.gsap.timeline({
       paused: true,
       onComplete: function() {
-        // Clear transform to ensure pure natural CSS layout with zero residual offset
-        window.gsap.set(slide.querySelectorAll('.glass-card, .glass-card-sm, .kpi-card, .timeline-segment, .section-heading, .callout'), {
-          clearProps: 'transform'
+        // Clear transform and opacity to ensure pure natural CSS layout with zero residual state
+        window.gsap.set(slide.querySelectorAll('.glass-card, .glass-card-sm, .kpi-card, .timeline-segment, .section-heading, .callout, .chip, .badge'), {
+          clearProps: 'transform,opacity'
         });
       }
     });
@@ -88,15 +88,19 @@
     }
 
     if (chips.length) {
-      tl.from(chips, {
-        scale: reducedMotion ? 1 : 0.85, opacity: 0, duration: dur * 0.5, stagger: stagger * 0.2, ease: 'back.out(1.2)'
-      }, 0.22);
+      tl.fromTo(chips,
+        { scale: reducedMotion ? 1 : 0.9, opacity: 0 },
+        { scale: 1, opacity: 1, duration: dur * 0.45, stagger: stagger * 0.2, ease: 'power2.out' },
+        0.22
+      );
     }
 
     if (badges.length) {
-      tl.from(badges, {
-        scale: reducedMotion ? 1 : 0.85, opacity: 0, duration: dur * 0.5, stagger: stagger * 0.2, ease: 'back.out(1.2)'
-      }, 0.25);
+      tl.fromTo(badges,
+        { scale: reducedMotion ? 1 : 0.9, opacity: 0 },
+        { scale: 1, opacity: 1, duration: dur * 0.45, stagger: stagger * 0.2, ease: 'power2.out' },
+        0.25
+      );
     }
 
     if (callouts.length) {
@@ -148,7 +152,7 @@
 
     var tl = slideTimelines[idx];
     if (tl) {
-      tl.restart();
+      tl.reversed(false).restart();
     }
 
     var slides = document.querySelectorAll('.slide');
