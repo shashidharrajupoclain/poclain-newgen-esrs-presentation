@@ -536,9 +536,10 @@
       hubGroup.add(cap);
       floatingCaps.push({ mesh: cap, baseY: capY, offset: idx * 1.4 });
 
-      // Labels (Value + Axis Name + ESRS tags)
-      var valLabel = makeTextSprite(axis.value, axis.hex, 34, 'rgba(11,24,48,0.88)');
-      valLabel.position.set(axis.x, capY + 0.28, axis.z + 0.15);
+      // Labels (Value + Axis Name)
+      var valY = (axis.id === 2) ? (baseY + axis.h * 0.55) : (capY + 0.28);
+      var valLabel = makeTextSprite(axis.value, axis.hex, 34, 'rgba(11,24,48,0.90)');
+      valLabel.position.set(axis.x, valY, axis.z + 0.25);
       valLabel.scale.set(0.95, 0.22, 1);
       hubGroup.add(valLabel);
 
