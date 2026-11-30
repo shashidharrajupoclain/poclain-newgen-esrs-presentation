@@ -1,10 +1,10 @@
 # Presenter Cheat Sheet — NEW!GEN 2030 × CSR
-**Audience:** Group Secretary General · **Presenter:** Shashidhar Raju · **Total Duration:** 8–10 Minutes
+**Scope:** Poclain Hydraulics · CSR & Sustainability Reporting · **Total Duration:** 8–10 Minutes
 
 ---
 
 ### Slide 1: Title (45 sec)
-- **Greeting & Framing:** "Good morning, Mr./Madam Secretary General. Today I am sharing a preview of our FY2025 integrated reporting structure, demonstrating how our NEW!GEN 2030 strategic plan maps into European Sustainability Reporting Standards (ESRS)."
+- **Greeting & Framing:** "Today I am sharing a preview of our FY2025 integrated reporting structure, demonstrating how our NEW!GEN 2030 strategic plan maps into European Sustainability Reporting Standards (ESRS)."
 - **Tone & Integrity:** Emphasize that this is a **voluntary, pre-CSRD progressive alignment exercise**. We are not claiming premature compliance; hypotheses such as specific IRO scores are explicitly marked 'to validate'.
 - **Key Keys:** Press `Space` to advance, `N` for speaker notes if needed.
 

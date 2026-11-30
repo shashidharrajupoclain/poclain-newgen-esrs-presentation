@@ -211,7 +211,7 @@
       chipClass: 'chip-esrs2',
       maturity: 'Pre-CSRD Authorization',
       maturityBadge: 'badge-hypothesis',
-      topics: 'Three formal governance actions requested from the Group Secretary General.',
+      topics: 'Three formal governance actions requested to authorize the alignment pathway.',
       iros: [
         { type: 'O', cls: 'iro-o', text: 'Establishes formal accountability per ESRS topic ahead of 2026–27 deployment.' }
       ],

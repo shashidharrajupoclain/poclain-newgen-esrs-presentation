@@ -1,7 +1,7 @@
 # NEW!GEN 2030 × CSR — Poclain Hydraulics
 **Integrated Report Preview (FY2025, pre-CSRD, ESRS-aligned)**
 
-Executive Presentation designed for the **Group Secretary General**, presented by **Shashidhar Raju**, CSR/sustainability reporting apprentice.
+Executive Presentation for **Poclain Hydraulics** — CSR & Sustainability Reporting (FY2025, pre-CSRD, ESRS-aligned).
 
 ---
 
