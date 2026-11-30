@@ -218,6 +218,8 @@
     popover = document.createElement('div');
     popover.id = 'esrs-popover';
     popover.setAttribute('role', 'tooltip');
+    popover.style.position = 'absolute';
+    popover.style.zIndex = '9999';
     container.appendChild(popover);
 
     // Keep open if user hovers onto pinned popover
