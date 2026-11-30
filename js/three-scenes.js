@@ -419,19 +419,19 @@
   }
 
   // ============================================================
-  // SLIDE 2 (Screen 2): 3D NEW!GEN HUB (3 BUSINESS AXES + RAYCAST)
+  // SLIDE 2 (Screen 3): CREATIVE 6-AXIS 3D NEW!GEN 2030 ECOSYSTEM
   // ============================================================
   function createHubScene() {
     var container = document.getElementById('three-slide-2');
     if (!container) return null;
 
-    var w = container.clientWidth || 880;
-    var h = container.clientHeight || 460;
+    var w = container.clientWidth || 860;
+    var h = container.clientHeight || 640;
 
     var scene = new THREE.Scene();
-    var camera = new THREE.PerspectiveCamera(48, w / h, 0.1, 1000);
-    camera.position.set(0, 1.25, 4.6);
-    camera.lookAt(0, 0.45, 0);
+    var camera = new THREE.PerspectiveCamera(44, w / h, 0.1, 1000);
+    camera.position.set(0, 1.35, 5.2);
+    camera.lookAt(0, 0.22, 0);
 
     var renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
     renderer.setSize(w, h);
@@ -441,106 +441,198 @@
 
     var hubGroup = new THREE.Group();
 
-    // Central NEW!GEN 2030 Core Node
-    var centralGeo = new THREE.SphereGeometry(0.36, 20, 20);
-    var centralMat = new THREE.MeshBasicMaterial({ color: C.gold, transparent: true, opacity: 0.95 });
+    // 1. Central Gyroscopic NEW!GEN 2030 Core
+    var coreY = 0.62;
+    var centralGeo = new THREE.IcosahedronGeometry(0.32, 0);
+    var centralMat = new THREE.MeshBasicMaterial({ color: C.gold, transparent: true, opacity: 0.92 });
     var central = new THREE.Mesh(centralGeo, centralMat);
-    central.position.y = 0.5;
+    central.position.y = coreY;
     hubGroup.add(central);
 
-    var centralGlowGeo = new THREE.SphereGeometry(0.55, 16, 16);
-    var centralGlowMat = new THREE.MeshBasicMaterial({ color: C.gold, transparent: true, opacity: 0.18 });
-    var centralGlow = new THREE.Mesh(centralGlowGeo, centralGlowMat);
-    centralGlow.position.y = 0.5;
+    var centralWire = new THREE.LineSegments(
+      new THREE.EdgesGeometry(centralGeo),
+      new THREE.LineBasicMaterial({ color: C.goldLight, transparent: true, opacity: 0.95 })
+    );
+    centralWire.position.y = coreY;
+    hubGroup.add(centralWire);
+
+    var centralGlow = new THREE.Mesh(
+      new THREE.SphereGeometry(0.48, 20, 20),
+      new THREE.MeshBasicMaterial({ color: C.gold, transparent: true, opacity: 0.16 })
+    );
+    centralGlow.position.y = coreY;
     hubGroup.add(centralGlow);
 
-    var hubCoreLabel = makeTextSprite('NEW!GEN HUB', '#C99A1B', 32, 'rgba(11,24,48,0.85)');
-    hubCoreLabel.position.set(0, 1.15, 0);
-    hubCoreLabel.scale.set(1.0, 0.25, 1);
+    var gyroRing1 = new THREE.Mesh(
+      new THREE.TorusGeometry(0.58, 0.014, 12, 56),
+      new THREE.MeshBasicMaterial({ color: C.goldLight, transparent: true, opacity: 0.55 })
+    );
+    gyroRing1.position.y = coreY;
+    gyroRing1.rotation.x = Math.PI / 3;
+    hubGroup.add(gyroRing1);
+
+    var gyroRing2 = new THREE.Mesh(
+      new THREE.TorusGeometry(0.72, 0.012, 12, 56),
+      new THREE.MeshBasicMaterial({ color: C.cyan, transparent: true, opacity: 0.35 })
+    );
+    gyroRing2.position.y = coreY;
+    gyroRing2.rotation.y = Math.PI / 3;
+    hubGroup.add(gyroRing2);
+
+    var hubCoreLabel = makeTextSprite('NEW!GEN 2030', '#C99A1B', 32, 'rgba(11,24,48,0.88)');
+    hubCoreLabel.position.set(0, coreY + 0.72, 0);
+    hubCoreLabel.scale.set(1.05, 0.25, 1);
     hubGroup.add(hubCoreLabel);
 
-    // Business Axes Towers:
-    // Axis 1: Core Growth (Gold)
-    // Axis 2: Value Upgrade (Green)
-    // Axis 3: New Horizons (Blue)
-    var maxVal = 100;
-    var maxH = 2.4;
+    // 2. Three Sculpted Business-Axis Hexagonal Pillars (Clickable)
     var axesData = [
-      { id: 1, name: 'Axis 1 · Volumes', value: 'Core Growth', raw: 92, color: C.gold, hex: '#C99A1B', x: -1.35 },
-      { id: 2, name: 'Axis 2 · Value', value: 'Value Upgrade', raw: 48, color: C.green, hex: '#2E8B57', x: 0.0 },
-      { id: 3, name: 'Axis 3 · Diversif.', value: 'New Horizons', raw: 68, color: C.blue, hex: '#3A7BD5', x: 1.35 }
+      { id: 1, name: 'Axis 1 · Volumes', value: 'Core Growth', esrs: 'E1 · S1 · S2 · G1', h: 1.75, color: C.gold, hex: '#C99A1B', x: -1.48, z: 0.18 },
+      { id: 2, name: 'Axis 2 · Value', value: 'Value Upgrade', esrs: 'E1 · E5 · E2 · S4', h: 1.15, color: C.green, hex: '#2E8B57', x: 0.0, z: -0.58 },
+      { id: 3, name: 'Axis 3 · Diversif.', value: 'New Horizons', esrs: 'S1 · G1 · NON-ESRS', h: 1.45, color: C.blue, hex: '#3A7BD5', x: 1.48, z: 0.18 }
     ];
 
     var towerMeshes = [];
+    var floatingCaps = [];
+    var bridgePulses = [];
+    var baseY = -0.22;
 
-    axesData.forEach(function(axis) {
-      var h = (axis.raw / maxVal) * maxH;
-      var towerGeo = new THREE.BoxGeometry(0.46, h, 0.46);
+    axesData.forEach(function(axis, idx) {
+      // Hexagonal Monument
+      var towerGeo = new THREE.CylinderGeometry(0.24, 0.28, axis.h, 6);
       var towerMat = new THREE.MeshBasicMaterial({
         color: axis.color,
         transparent: true,
-        opacity: 0.75
+        opacity: 0.72
       });
       var tower = new THREE.Mesh(towerGeo, towerMat);
-      tower.position.set(axis.x, h / 2 - 0.45, 0);
+      tower.position.set(axis.x, baseY + axis.h / 2, axis.z);
       tower.userData = { axisId: axis.id, axisName: axis.name, axisVal: axis.value };
       hubGroup.add(tower);
       towerMeshes.push(tower);
 
-      // Wireframe outline
-      var wireGeo = new THREE.EdgesGeometry(towerGeo);
-      var wireMat = new THREE.LineBasicMaterial({ color: axis.color, transparent: true, opacity: 0.95 });
-      var wire = new THREE.LineSegments(wireGeo, wireMat);
+      var wire = new THREE.LineSegments(
+        new THREE.EdgesGeometry(towerGeo),
+        new THREE.LineBasicMaterial({ color: axis.color, transparent: true, opacity: 0.98 })
+      );
       wire.position.copy(tower.position);
       hubGroup.add(wire);
 
-      // Top value label sprite
-      var valLabel = makeTextSprite(axis.value, axis.hex, 40, 'rgba(11,24,48,0.85)');
-      valLabel.position.set(axis.x, h - 0.15, 0.28);
-      valLabel.scale.set(0.9, 0.22, 1);
+      // Base glowing halo ring
+      var baseRing = new THREE.Mesh(
+        new THREE.RingGeometry(0.32, 0.37, 24),
+        new THREE.MeshBasicMaterial({ color: axis.color, side: THREE.DoubleSide, transparent: true, opacity: 0.55 })
+      );
+      baseRing.position.set(axis.x, baseY + 0.01, axis.z);
+      baseRing.rotation.x = -Math.PI / 2;
+      hubGroup.add(baseRing);
+
+      // Floating diamond crystal cap above tower
+      var capY = baseY + axis.h + 0.22;
+      var cap = new THREE.Mesh(
+        new THREE.OctahedronGeometry(0.14, 0),
+        new THREE.MeshBasicMaterial({ color: axis.color, transparent: true, opacity: 0.95 })
+      );
+      cap.position.set(axis.x, capY, axis.z);
+      hubGroup.add(cap);
+      floatingCaps.push({ mesh: cap, baseY: capY, offset: idx * 1.4 });
+
+      // Labels (Value + Axis Name + ESRS tags)
+      var valLabel = makeTextSprite(axis.value, axis.hex, 34, 'rgba(11,24,48,0.88)');
+      valLabel.position.set(axis.x, capY + 0.28, axis.z + 0.15);
+      valLabel.scale.set(0.95, 0.22, 1);
       hubGroup.add(valLabel);
 
-      // Name label
-      var nameLabel = makeTextSprite(axis.name, '#FFFFFF', 30, 'rgba(11,24,48,0.75)');
-      nameLabel.position.set(axis.x, -0.65, 0.28);
-      nameLabel.scale.set(0.85, 0.2, 1);
+      var nameLabel = makeTextSprite(axis.name, '#FFFFFF', 28, 'rgba(11,24,48,0.82)');
+      nameLabel.position.set(axis.x, baseY - 0.16, axis.z + 0.22);
+      nameLabel.scale.set(0.92, 0.21, 1);
       hubGroup.add(nameLabel);
 
-      // Connecting bridge to central node
-      var connPts = [
-        new THREE.Vector3(axis.x, h - 0.45, 0),
-        new THREE.Vector3(0, 0.5, 0)
-      ];
-      var connGeo = new THREE.BufferGeometry().setFromPoints(connPts);
-      var connMat = new THREE.LineBasicMaterial({ color: axis.color, transparent: true, opacity: 0.35 });
-      hubGroup.add(new THREE.Line(connGeo, connMat));
+      // Curved Energy Conduit to Central NEW!GEN Core
+      var startPt = new THREE.Vector3(axis.x, capY, axis.z);
+      var endPt = new THREE.Vector3(0, coreY, 0);
+      var midPt = startPt.clone().add(endPt).multiplyScalar(0.5);
+      midPt.y += 0.35;
+      var curve = new THREE.QuadraticBezierCurve3(startPt, midPt, endPt);
+      var cGeo = new THREE.BufferGeometry().setFromPoints(curve.getPoints(32));
+      var cMat = new THREE.LineBasicMaterial({ color: axis.color, transparent: true, opacity: 0.45 });
+      hubGroup.add(new THREE.Line(cGeo, cMat));
+
+      // Animated energy pulse flowing along bridge
+      var pMesh = new THREE.Mesh(
+        new THREE.SphereGeometry(0.036, 10, 10),
+        new THREE.MeshBasicMaterial({ color: axis.color })
+      );
+      hubGroup.add(pMesh);
+      bridgePulses.push({ mesh: pMesh, curve: curve, speed: 0.35 + idx * 0.08, offset: idx * 0.33 });
     });
 
-    // Three Transformation Axes (Pillars / Rings beneath)
-    // A Mindset (Orange), B Global Competitiveness (Purple), C Anticipate Markets (Grey)
+    // 3. Three Labeled Transformation-Axis Orbital Rings Beneath (A, B, C Enablers)
     var transRings = [
-      { name: 'A · Mindset', color: C.orange, r: 0.55, y: -0.42 },
-      { name: 'B · Competitiveness', color: C.purple, r: 0.85, y: -0.56 },
-      { name: 'C · Anticipate Markets', color: C.grey, r: 1.15, y: -0.70 }
+      { name: 'A · Mindset (S1, G1)', color: C.orange, hex: '#FB923C', r: 0.85, y: -0.45, angle: -0.45, speed: 0.35 },
+      { name: 'B · Competitiveness (E1, E5, S1)', color: C.purple, hex: '#C084FC', r: 1.32, y: -0.68, angle: 0.55, speed: -0.25 },
+      { name: 'C · Anticipate Mkts (E5)', color: C.cyan, hex: '#60A5FA', r: 1.78, y: -0.92, angle: -0.15, speed: 0.2 }
     ];
 
-    transRings.forEach(function(ring) {
-      var rGeo = new THREE.TorusGeometry(ring.r, 0.015, 8, 48);
-      var rMat = new THREE.MeshBasicMaterial({ color: ring.color, transparent: true, opacity: 0.6 });
+    var transOrbiters = [];
+
+    transRings.forEach(function(ring, idx) {
+      var rGeo = new THREE.TorusGeometry(ring.r, 0.016, 12, 72);
+      var rMat = new THREE.MeshBasicMaterial({ color: ring.color, transparent: true, opacity: 0.58 });
       var rMesh = new THREE.Mesh(rGeo, rMat);
       rMesh.position.y = ring.y;
       rMesh.rotation.x = Math.PI / 2;
       hubGroup.add(rMesh);
+
+      // Orbiting satellite node on each transformation ring
+      var orbNode = new THREE.Mesh(
+        new THREE.SphereGeometry(0.055, 12, 12),
+        new THREE.MeshBasicMaterial({ color: ring.color })
+      );
+      hubGroup.add(orbNode);
+      transOrbiters.push({ mesh: orbNode, r: ring.r, y: ring.y, baseAngle: ring.angle, speed: ring.speed });
+
+      // Label positioned cleanly along front arc
+      var lx = (idx === 0 ? -1.15 : (idx === 1 ? 1.38 : 0.0));
+      var lz = (idx === 2 ? ring.r + 0.12 : ring.r * 0.75);
+      var tLabel = makeTextSprite(ring.name, ring.hex, 26, 'rgba(11,24,48,0.88)');
+      tLabel.position.set(lx, ring.y - 0.02, lz);
+      tLabel.scale.set(1.18, 0.22, 1);
+      hubGroup.add(tLabel);
     });
 
     scene.add(hubGroup);
 
-    // Raycasting for interactive tower click & hover
+    // Raycasting + Drag-to-Rotate interaction
     var raycaster = new THREE.Raycaster();
     var mouseVec = new THREE.Vector2();
     var hoveredTower = null;
+    var isDragging = false;
+    var dragMoved = false;
+    var prevMouseX = 0;
+
+    container.style.cursor = 'grab';
+
+    function onPointerDown(e) {
+      isDragging = true;
+      dragMoved = false;
+      prevMouseX = e.clientX;
+      container.style.cursor = 'grabbing';
+    }
+
+    function onPointerUp() {
+      isDragging = false;
+      container.style.cursor = hoveredTower ? 'pointer' : 'grab';
+    }
 
     function onPointerMove(e) {
+      if (isDragging) {
+        var dx = e.clientX - prevMouseX;
+        if (Math.abs(dx) > 2) dragMoved = true;
+        hubGroup.rotation.y += dx * 0.006;
+        prevMouseX = e.clientX;
+        return;
+      }
+
       var rect = container.getBoundingClientRect();
       mouseVec.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
       mouseVec.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
@@ -551,21 +643,22 @@
       if (intersects.length > 0) {
         var obj = intersects[0].object;
         if (hoveredTower !== obj) {
-          if (hoveredTower) hoveredTower.material.opacity = 0.75;
+          if (hoveredTower) hoveredTower.material.opacity = 0.72;
           hoveredTower = obj;
           hoveredTower.material.opacity = 1.0;
           container.style.cursor = 'pointer';
         }
       } else {
         if (hoveredTower) {
-          hoveredTower.material.opacity = 0.75;
+          hoveredTower.material.opacity = 0.72;
           hoveredTower = null;
-          container.style.cursor = 'default';
+          container.style.cursor = 'grab';
         }
       }
     }
 
     function onPointerClick(e) {
+      if (dragMoved) return;
       var rect = container.getBoundingClientRect();
       mouseVec.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
       mouseVec.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
@@ -588,7 +681,6 @@
           card.classList.remove('pulse-highlight');
         }, 1500);
 
-        // Also pulse related ESRS chips
         var chips = card.querySelectorAll('.chip');
         chips.forEach(function(c) {
           c.classList.add('highlighted');
@@ -597,18 +689,43 @@
       }
     }
 
-    container.addEventListener('mousemove', onPointerMove);
+    container.addEventListener('mousedown', onPointerDown);
+    window.addEventListener('mouseup', onPointerUp);
+    window.addEventListener('mousemove', onPointerMove);
     container.addEventListener('click', onPointerClick);
 
     return {
       scene: scene, camera: camera, renderer: renderer,
       container: container,
       update: function(t) {
-        hubGroup.rotation.y = Math.sin(t * 0.25) * 0.15;
+        if (!isDragging) {
+          hubGroup.rotation.y = Math.sin(t * 0.25) * 0.22;
+        }
+        central.rotation.y = t * 0.5;
+        centralWire.rotation.y = t * 0.5;
         centralGlow.scale.setScalar(1 + Math.sin(t * 2) * 0.08);
+        gyroRing1.rotation.z = t * 0.45;
+        gyroRing2.rotation.x = -t * 0.35;
+
+        floatingCaps.forEach(function(fc) {
+          fc.mesh.rotation.y = t * 0.8 + fc.offset;
+          fc.mesh.position.y = fc.baseY + Math.sin(t * 2 + fc.offset) * 0.04;
+        });
+
+        bridgePulses.forEach(function(bp) {
+          var p = (t * bp.speed + bp.offset) % 1;
+          bp.mesh.position.copy(bp.curve.getPoint(p));
+        });
+
+        transOrbiters.forEach(function(orb) {
+          var a = orb.baseAngle + t * orb.speed;
+          orb.mesh.position.set(Math.cos(a) * orb.r, orb.y, Math.sin(a) * orb.r);
+        });
       },
       dispose: function() {
-        container.removeEventListener('mousemove', onPointerMove);
+        container.removeEventListener('mousedown', onPointerDown);
+        window.removeEventListener('mouseup', onPointerUp);
+        window.removeEventListener('mousemove', onPointerMove);
         container.removeEventListener('click', onPointerClick);
         renderer.dispose();
         container.innerHTML = '';
