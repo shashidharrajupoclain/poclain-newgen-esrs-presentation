@@ -66,8 +66,8 @@
       drs: [
         { code: 'ESRS 2 IRO-1', desc: 'Identification of water-stressed & arid manufacturing sites.', status: 'Hypothesis', cls: 'badge-hypothesis' },
         { code: 'E3-1 / E3-2', desc: 'ISO 14001 environmental management & site water stewardship actions.', status: 'Planned', cls: 'badge-partial' },
-        { code: 'E3-3', desc: 'Water targets: −30% at arid sites / −15% Group (2022 base: 46,398).', status: 'Target Set', cls: 'badge-available' },
-        { code: 'E3-4', desc: '2025 water consumption: not measured (site m³, discharge, storage & intensity KPIs due 2026–27).', status: 'Gap', cls: 'badge-gap' },
+        { code: 'E3-3', desc: 'Water targets: −30% at arid sites / −15% Group (2022 base: 46,398 m³).', status: 'Available', cls: 'badge-available' },
+        { code: 'E3-4', desc: '2022 baseline: 46,398 m³; 2025 site-level m³, discharge & KPIs due 2026–27.', status: 'Partial / Gap', cls: 'badge-partial' },
         { code: 'E3-5', desc: 'Anticipated financial effects from water-related risks & opportunities.', status: 'Gap', cls: 'badge-gap' }
       ]
     },
