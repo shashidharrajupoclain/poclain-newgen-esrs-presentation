@@ -11,7 +11,7 @@
 ---
 
 ### Slide 2: I — Poclain Hydraulics Profile (90 sec)
-- **Governance:** Highlight 4th generation family presidency (2025), 5 specialized Board committees (Strategic, Accounts, Audit, Remuneration, Nominations & Governance), Management Committee, updated 2025 Ethics procedure, EcoVadis Silver (top 15%), and UN Global Compact signatory since 2024. [ESRS 2 GOV-1→5; G1].
+- **Governance:** Highlight 3rd generation family presidency (2025), 5 specialized Board committees (Strategic, Accounts, Audit, Remuneration, Nominations & Governance), Management Committee, updated 2025 Ethics procedure, risk map (geopolitics, compliance), EcoVadis Silver (top 15%), and UN Global Compact signatory since 2024. [ESRS 2 GOV-1→5; G1].
 - **Business Model Context:** 10 factories and 9 R&D centres across 3 continents (local-for-local production across new series and after-market). *Crucial context: a 10% YoY activity contraction in 2025 impacts our absolute carbon reductions.*
 - **Value Chain:** Upstream steel/logistics → own factories → downstream OEM machinery. Mention that engine LCA demonstrates use-phase losses can outweigh manufacturing emissions.
 - **Double Materiality (Client Results):** 8 material topics (E1, E2, E3, E5, S1, S2, S4, G1). Not material: E4, S3, E2 microplastics, G1 lobbying.
@@ -43,7 +43,7 @@
 - **Scope 1+2 Historical Track:** Walk through count-ups: 22,703 (2022) → 21,284 (2023) → 18,278 (2024) → 17,382 tCO₂e (2025). This is ≈ −23% against our SBTi target of −42% by 2030 (13,168 tCO₂e gold line).
 - **Executive Nuance:** Emphasize that because 2025 activity volume contracted 10% YoY, part of this drop represents volume decline rather than pure operational decarbonization.
 - **Other Metrics:** Electricity down to 38,477 MWh (from 45,667); gas down to 5,508 MWh (from 6,970); waste down to 5,527 t (from 8,695). Scope 3 down to 20,844 (from 27,504) — note "unit to verify".
-- **Social & Environmental Gaps:** LTIR is 0.9 (confirm) vs target 0.55; engagement 72 vs 85; seniors 16.5% vs 20%; water targets exist (-30% arid / -15% Group) but are flagged as a red gap badge because they are not yet measured.
+- **Social & Environmental Gaps:** LTIR improved from 1.5 (2022) to 0.92 (2025) vs target 0.55; engagement 72 vs 85; seniors 16.5% vs 20%; water baseline (46,398 in 2022) has targets (-30% arid / -15% Group) but 2025 is not yet measured (gap).
 
 ---
 

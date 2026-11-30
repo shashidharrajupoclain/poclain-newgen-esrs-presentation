@@ -18,17 +18,17 @@
       iros: [
         { type: 'R', cls: 'iro-r', text: 'Energy cost volatility across 10 manufacturing sites.' },
         { type: 'I−', cls: 'iro-i', text: 'Factory operational GHG (Scope 1+2) & downstream machine use-phase losses (LCA).' },
-        { type: 'O', cls: 'iro-o', text: 'Powertrain electrification (eFlow / eWheel, 30 eMobility prototypes in 2025) & HEVO efficiency.' }
+        { type: 'O', cls: 'iro-o', text: 'Powertrain electrification (eFlow / eWheel, 30 eMobility prototypes in 2025), ESPR + DPP, PPWR & HEVO efficiency.' }
       ],
       drs: [
-        { code: 'ESRS 2 GOV-3 / SBM-3 / IRO-1', desc: 'Board climate oversight, resilience & climate IRO identification.', status: 'Partial', cls: 'badge-partial' },
+        { code: 'ESRS 2 GOV-3 / SBM-3 / IRO-1', desc: 'Board climate oversight, resilience & physical/transition risk assessment (Gap).', status: 'Partial', cls: 'badge-partial' },
         { code: 'E1-1', desc: 'Transition plan & SBTi validated targets (−42% S1+2 by 2030; −25% S3).', status: 'Available', cls: 'badge-available' },
         { code: 'E1-2 / E1-3', desc: 'ISO 50001, live energy dashboards, eco-design (Oct 2025) & eMobility prototypes.', status: 'Available', cls: 'badge-available' },
-        { code: 'E1-4', desc: 'GHG targets: ≈−23% S1+2 achieved vs 2022 base; S3 target −25% (unit to verify).', status: 'Partial', cls: 'badge-partial' },
+        { code: 'E1-4', desc: 'GHG targets: ≈−23% S1+2 achieved vs 2022 base; S3 target −25% (check data).', status: 'Partial', cls: 'badge-partial' },
         { code: 'E1-5', desc: 'Energy mix: Electricity 38,477 MWh (from 45,667); Gas 5,508 MWh (from 6,970).', status: 'Available', cls: 'badge-available' },
-        { code: 'E1-6', desc: 'S1+2: 17,382 tCO₂e (22,703→21,284→18,278→17,382); S3: 27,504→20,844 (unit to verify; category split = Gap).', status: 'Partial / Gap', cls: 'badge-gap' },
+        { code: 'E1-6', desc: 'S1+2: 17,382 tCO₂e (22,703→21,284→18,278→17,382); S3: 27,504→20,844 (check unit; category split & EMSISO/MOTEG = Gap).', status: 'Partial / Gap', cls: 'badge-gap' },
         { code: 'E1-7', desc: 'Avoided-emissions study (CETIM / Carbone 4) kept strictly outside Scope 1–3 totals.', status: 'Voluntary', cls: 'badge-hypothesis' },
-        { code: 'E1-8 / E1-9', desc: 'Internal carbon pricing (E1-8) & anticipated financial effects from climate risks (E1-9).', status: 'Gap', cls: 'badge-gap' }
+        { code: 'E1-8 / E1-9 (+10/11)', desc: 'Internal carbon pricing (E1-8) & anticipated financial effects (E1-9); E1-10/11 internal cross-refs.', status: 'Gap', cls: 'badge-gap' }
       ]
     },
     e2: {
@@ -66,8 +66,8 @@
       drs: [
         { code: 'ESRS 2 IRO-1', desc: 'Identification of water-stressed & arid manufacturing sites.', status: 'Hypothesis', cls: 'badge-hypothesis' },
         { code: 'E3-1 / E3-2', desc: 'ISO 14001 environmental management & site water stewardship actions.', status: 'Planned', cls: 'badge-partial' },
-        { code: 'E3-3', desc: 'Water reduction targets set: −30% at arid sites / −15% Group (unmeasured).', status: 'Target Set', cls: 'badge-available' },
-        { code: 'E3-4', desc: 'Water consumption & withdrawals per site (water KPIs due 2026–27).', status: 'Gap', cls: 'badge-gap' },
+        { code: 'E3-3', desc: 'Water targets: −30% at arid sites / −15% Group (2022 base: 46,398).', status: 'Target Set', cls: 'badge-available' },
+        { code: 'E3-4', desc: '2025 water consumption: not measured (site m³, discharge, storage & intensity KPIs due 2026–27).', status: 'Gap', cls: 'badge-gap' },
         { code: 'E3-5', desc: 'Anticipated financial effects from water-related risks & opportunities.', status: 'Gap', cls: 'badge-gap' }
       ]
     },
@@ -109,8 +109,8 @@
         { code: 'S1-1 → S1-4', desc: 'Policies, union dialogue, Mandatory Safety Rules (11 areas), Second Chances USA, Verberie ergonomics.', status: 'Available', cls: 'badge-available' },
         { code: 'S1-5', desc: 'Targets: LTIR 0.55 · Engagement 85 · Seniors 20%.', status: 'Available', cls: 'badge-available' },
         { code: 'S1-6 / S1-7 / S1-8', desc: 'Employee headcount (S1-6), non-employees (S1-7), collective bargaining % (S1-8).', status: 'Gap', cls: 'badge-gap' },
-        { code: 'S1-9 → S1-12', desc: 'Diversity: Seniors 16.5% vs 20% (gender = Gap); wages (S1-10), social protection (S1-11), disability (S1-12).', status: 'Partial / Gap', cls: 'badge-gap' },
-        { code: 'S1-13 / S1-14', desc: 'Poclain Academy / DOJO / Certimetal (hours = Gap); LTIR 0.9 (confirm) vs 0.55; Engagement 72 vs 85.', status: 'Partial', cls: 'badge-partial' },
+        { code: 'S1-9 → S1-12', desc: 'Diversity: Seniors (55+) 16.5% vs 20% (gender = Gap); wages (S1-10), social protection (S1-11), disability (S1-12).', status: 'Partial / Gap', cls: 'badge-gap' },
+        { code: 'S1-13 / S1-14', desc: 'Poclain Academy / DOJO / Certimetal (hours = Gap); LTIR 1.5 (2022) → 0.92 (2025) vs 0.55; Engagement 72 vs 85.', status: 'Available', cls: 'badge-available' },
         { code: 'S1-15 / S1-16', desc: 'Work-life balance (S1-15) & remuneration / gender pay gap (S1-16).', status: 'Gap', cls: 'badge-gap' }
       ]
     },
@@ -121,7 +121,7 @@
       chipClass: 'chip-s2',
       maturity: 'Planned (Hypothesis)',
       maturityBadge: 'badge-partial',
-      topics: 'Wages, work-life balance, working time, social protection, H&S, child & forced labour. (Unassessed S2 blanks = Gap).',
+      topics: 'Wages, work-life balance, working time, social protection, H&S, child & forced labour. (Open DMA items: training, gender, equal pay, disability, non-discrimination, harassment, water & sanitation).',
       iros: [
         { type: 'R', cls: 'iro-r', text: 'Upstream Tier-1/2 supplier labour conditions & human rights exposure.' }
       ],
@@ -182,8 +182,8 @@
       ],
       drs: [
         { code: 'BP-1 / BP-2', desc: 'Pre-CSRD voluntary reporting boundary & progressive alignment basis.', status: 'Partial', cls: 'badge-partial' },
-        { code: 'GOV-1 → GOV-5', desc: '4th-gen family presidency (2025), 5 Board committees, Management Committee, Ethics & risk map.', status: 'Available', cls: 'badge-available' },
-        { code: 'SBM-1 → SBM-3', desc: '10 factories, 9 R&D centres, 3 continents, local-for-local, −10% YoY volume, upstream/downstream LCA.', status: 'Available', cls: 'badge-available' },
+        { code: 'GOV-1 → GOV-5', desc: '3rd-gen family presidency (2025), 5 Board committees, Management Committee, Ethics & risk map (geopolitics, compliance).', status: 'Available', cls: 'badge-available' },
+        { code: 'SBM-1 → SBM-3', desc: '10 factories, 9 R&D centres, 3 continents, local-for-local, −10% YoY volume, upstream/downstream (fret, IT) LCA.', status: 'Available', cls: 'badge-available' },
         { code: 'IRO-1 / IRO-2', desc: 'DMA (8 material standards; E4/S3 non-material) & IRO register (to validate); engagement frequency = Gap.', status: 'Hypothesis', cls: 'badge-hypothesis' }
       ]
     },
