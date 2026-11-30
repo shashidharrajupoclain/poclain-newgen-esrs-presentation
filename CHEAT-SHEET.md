@@ -20,7 +20,7 @@
 ---
 
 ### Slide 3: II — NEW!GEN 2030 (6 Axes) (90 sec)
-- **Strategic Status:** All 6 axes launched on schedule; roadmaps Board-validated in Dec 2025; execution active since Jan 2026.
+- **Strategic Status:** All 6 axes launched on schedule; roadmaps Board-validated in Dec 2024; execution active since Jan 2025.
 - **Business Axes:**
   - **Axis 1 (Volumes — Core Growth):** North American compact machines, global pump programme, US local footprint. Mapped to E1, S1, S2, G1.
   - **Axis 2 (Value — Value Upgrade):** Complete transmissions, software, electrification pilot. Mapped to E1, E5, E2, S4.
