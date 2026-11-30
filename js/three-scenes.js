@@ -430,8 +430,8 @@
 
     var scene = new THREE.Scene();
     var camera = new THREE.PerspectiveCamera(44, w / h, 0.1, 1000);
-    camera.position.set(0, 1.35, 5.2);
-    camera.lookAt(0, 0.22, 0);
+    camera.position.set(0, 1.45, 5.85);
+    camera.lookAt(0, 0.38, 0);
 
     var renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
     renderer.setSize(w, h);
@@ -441,9 +441,9 @@
 
     var hubGroup = new THREE.Group();
 
-    // 1. Central Gyroscopic NEW!GEN 2030 Core
-    var coreY = 0.62;
-    var centralGeo = new THREE.IcosahedronGeometry(0.32, 0);
+    // 1. Central Gyroscopic NEW!GEN 2030 Core (elevated cleanly above Axis 2)
+    var coreY = 1.42;
+    var centralGeo = new THREE.IcosahedronGeometry(0.28, 0);
     var centralMat = new THREE.MeshBasicMaterial({ color: C.gold, transparent: true, opacity: 0.92 });
     var central = new THREE.Mesh(centralGeo, centralMat);
     central.position.y = coreY;
@@ -457,14 +457,14 @@
     hubGroup.add(centralWire);
 
     var centralGlow = new THREE.Mesh(
-      new THREE.SphereGeometry(0.48, 20, 20),
+      new THREE.SphereGeometry(0.42, 20, 20),
       new THREE.MeshBasicMaterial({ color: C.gold, transparent: true, opacity: 0.16 })
     );
     centralGlow.position.y = coreY;
     hubGroup.add(centralGlow);
 
     var gyroRing1 = new THREE.Mesh(
-      new THREE.TorusGeometry(0.58, 0.014, 12, 56),
+      new THREE.TorusGeometry(0.50, 0.013, 12, 56),
       new THREE.MeshBasicMaterial({ color: C.goldLight, transparent: true, opacity: 0.55 })
     );
     gyroRing1.position.y = coreY;
@@ -472,7 +472,7 @@
     hubGroup.add(gyroRing1);
 
     var gyroRing2 = new THREE.Mesh(
-      new THREE.TorusGeometry(0.72, 0.012, 12, 56),
+      new THREE.TorusGeometry(0.62, 0.011, 12, 56),
       new THREE.MeshBasicMaterial({ color: C.cyan, transparent: true, opacity: 0.35 })
     );
     gyroRing2.position.y = coreY;
@@ -480,21 +480,21 @@
     hubGroup.add(gyroRing2);
 
     var hubCoreLabel = makeTextSprite('NEW!GEN 2030', '#C99A1B', 32, 'rgba(11,24,48,0.88)');
-    hubCoreLabel.position.set(0, coreY + 0.72, 0);
+    hubCoreLabel.position.set(0, coreY + 0.56, 0);
     hubCoreLabel.scale.set(1.05, 0.25, 1);
     hubGroup.add(hubCoreLabel);
 
     // 2. Three Sculpted Business-Axis Hexagonal Pillars (Clickable)
     var axesData = [
-      { id: 1, name: 'Axis 1 · Volumes', value: 'Core Growth', esrs: 'E1 · S1 · S2 · G1', h: 1.75, color: C.gold, hex: '#C99A1B', x: -1.48, z: 0.18 },
-      { id: 2, name: 'Axis 2 · Value', value: 'Value Upgrade', esrs: 'E1 · E5 · E2 · S4', h: 1.15, color: C.green, hex: '#2E8B57', x: 0.0, z: -0.58 },
-      { id: 3, name: 'Axis 3 · Diversif.', value: 'New Horizons', esrs: 'S1 · G1 · NON-ESRS', h: 1.45, color: C.blue, hex: '#3A7BD5', x: 1.48, z: 0.18 }
+      { id: 1, name: 'Axis 1 · Volumes', value: 'Core Growth', esrs: 'E1 · S1 · S2 · G1', h: 1.48, color: C.gold, hex: '#C99A1B', x: -1.55, z: 0.15 },
+      { id: 2, name: 'Axis 2 · Value', value: 'Value Upgrade', esrs: 'E1 · E5 · E2 · S4', h: 0.88, color: C.green, hex: '#2E8B57', x: 0.0, z: -0.58 },
+      { id: 3, name: 'Axis 3 · Diversif.', value: 'New Horizons', esrs: 'S1 · G1 · NON-ESRS', h: 1.22, color: C.blue, hex: '#3A7BD5', x: 1.55, z: 0.15 }
     ];
 
     var towerMeshes = [];
     var floatingCaps = [];
     var bridgePulses = [];
-    var baseY = -0.22;
+    var baseY = -0.10;
 
     axesData.forEach(function(axis, idx) {
       // Hexagonal Monument
@@ -568,14 +568,14 @@
 
     // 3. Three Labeled Transformation-Axis Orbital Rings Beneath (A, B, C Enablers)
     var transRings = [
-      { name: 'A · Mindset (S1, G1)', color: C.orange, hex: '#FB923C', r: 0.85, y: -0.45, angle: -0.45, speed: 0.35 },
-      { name: 'B · Competitiveness (E1, E5, S1)', color: C.purple, hex: '#C084FC', r: 1.32, y: -0.68, angle: 0.55, speed: -0.25 },
-      { name: 'C · Anticipate Mkts (E5)', color: C.cyan, hex: '#60A5FA', r: 1.78, y: -0.92, angle: -0.15, speed: 0.2 }
+      { name: 'A · Mindset (S1, G1)', color: C.orange, hex: '#FB923C', r: 0.85, y: -0.44, angle: -0.45, speed: 0.35, lx: -0.95, lz: 0.92 },
+      { name: 'B · Competitiveness (E1, E5, S1)', color: C.purple, hex: '#C084FC', r: 1.32, y: -0.62, angle: 0.55, speed: -0.25, lx: 1.25, lz: 1.15 },
+      { name: 'C · Anticipate Mkts (E5)', color: C.cyan, hex: '#60A5FA', r: 1.78, y: -0.80, angle: -0.15, speed: 0.2, lx: 0.0, lz: 1.82 }
     ];
 
     var transOrbiters = [];
 
-    transRings.forEach(function(ring, idx) {
+    transRings.forEach(function(ring) {
       var rGeo = new THREE.TorusGeometry(ring.r, 0.016, 12, 72);
       var rMat = new THREE.MeshBasicMaterial({ color: ring.color, transparent: true, opacity: 0.58 });
       var rMesh = new THREE.Mesh(rGeo, rMat);
@@ -592,10 +592,8 @@
       transOrbiters.push({ mesh: orbNode, r: ring.r, y: ring.y, baseAngle: ring.angle, speed: ring.speed });
 
       // Label positioned cleanly along front arc
-      var lx = (idx === 0 ? -1.15 : (idx === 1 ? 1.38 : 0.0));
-      var lz = (idx === 2 ? ring.r + 0.12 : ring.r * 0.75);
       var tLabel = makeTextSprite(ring.name, ring.hex, 26, 'rgba(11,24,48,0.88)');
-      tLabel.position.set(lx, ring.y - 0.02, lz);
+      tLabel.position.set(ring.lx, ring.y, ring.lz);
       tLabel.scale.set(1.18, 0.22, 1);
       hubGroup.add(tLabel);
     });
