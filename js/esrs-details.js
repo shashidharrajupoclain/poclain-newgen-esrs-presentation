@@ -111,7 +111,7 @@
         { code: 'S1-6 / S1-7 / S1-8', desc: 'Employee headcount (S1-6), non-employees (S1-7), collective bargaining % (S1-8).', status: 'Gap', cls: 'badge-gap' },
         { code: 'S1-9 → S1-12', desc: 'Diversity: Seniors 16.5% vs 20% (gender = Gap); wages (S1-10), social protection (S1-11), disability (S1-12).', status: 'Partial / Gap', cls: 'badge-gap' },
         { code: 'S1-13 / S1-14', desc: 'Poclain Academy / DOJO / Certimetal (hours = Gap); LTIR 0.9 (confirm) vs 0.55; Engagement 72 vs 85.', status: 'Partial', cls: 'badge-partial' },
-        { code: 'S1-15 / S1-16 / S1-17', desc: 'Work-life balance (S1-15), gender pay gap (S1-16) & incidents/complaints (S1-17).', status: 'Gap', cls: 'badge-gap' }
+        { code: 'S1-15 / S1-16', desc: 'Work-life balance (S1-15) & remuneration / gender pay gap (S1-16).', status: 'Gap', cls: 'badge-gap' }
       ]
     },
     s2: {
