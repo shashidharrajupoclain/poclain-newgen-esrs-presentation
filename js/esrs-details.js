@@ -1,7 +1,7 @@
 /* ============================================================
    NEW!GEN 2030 × CSR — Interactive ESRS Intelligence Popover
-   Displays Material Sub-Topics, Linked IROs & Disclosure Reqs
-   on hover (or click to pin) for every ESRS chip.
+   Complete ESRS Disclosure Requirements (Set 1), Material
+   Sub-Topics, Linked IROs & Verified FY2025 Statuses.
    ============================================================ */
 (function() {
   'use strict';
@@ -18,15 +18,17 @@
       iros: [
         { type: 'R', cls: 'iro-r', text: 'Energy cost volatility across 10 manufacturing sites.' },
         { type: 'I−', cls: 'iro-i', text: 'Factory operational GHG (Scope 1+2) & downstream machine use-phase losses (LCA).' },
-        { type: 'O', cls: 'iro-o', text: 'Powertrain electrification (eFlow / eWheel) & HEVO hydraulic efficiency.' }
+        { type: 'O', cls: 'iro-o', text: 'Powertrain electrification (eFlow / eWheel, 30 eMobility prototypes in 2025) & HEVO efficiency.' }
       ],
       drs: [
+        { code: 'ESRS 2 GOV-3 / SBM-3 / IRO-1', desc: 'Board climate oversight, resilience & climate IRO identification.', status: 'Partial', cls: 'badge-partial' },
         { code: 'E1-1', desc: 'Transition plan & SBTi validated targets (−42% S1+2 by 2030; −25% S3).', status: 'Available', cls: 'badge-available' },
-        { code: 'E1-2 / E1-3', desc: 'ISO 50001, live energy dashboards, eco-design & 30 eMobility prototypes (2025).', status: 'Available', cls: 'badge-available' },
-        { code: 'E1-4', desc: 'GHG targets (≈−23% S1+2 achieved vs 2022 base; S3 unit to verify).', status: 'Partial', cls: 'badge-partial' },
-        { code: 'E1-5', desc: 'Energy mix: Electricity 38,477 MWh (down from 45,667); Gas 5,508 MWh (from 6,970).', status: 'Available', cls: 'badge-available' },
-        { code: 'E1-6', desc: 'S1+2: 17,382 tCO₂e (from 22,703); S3: 20,844 (unit to verify; category split = Gap).', status: 'Partial / Gap', cls: 'badge-gap' },
-        { code: 'E1-7', desc: 'Avoided-emissions study (CETIM / Carbone 4) kept strictly outside Scope 1–3 totals.', status: 'Voluntary', cls: 'badge-hypothesis' }
+        { code: 'E1-2 / E1-3', desc: 'ISO 50001, live energy dashboards, eco-design (Oct 2025) & eMobility prototypes.', status: 'Available', cls: 'badge-available' },
+        { code: 'E1-4', desc: 'GHG targets: ≈−23% S1+2 achieved vs 2022 base; S3 target −25% (unit to verify).', status: 'Partial', cls: 'badge-partial' },
+        { code: 'E1-5', desc: 'Energy mix: Electricity 38,477 MWh (from 45,667); Gas 5,508 MWh (from 6,970).', status: 'Available', cls: 'badge-available' },
+        { code: 'E1-6', desc: 'S1+2: 17,382 tCO₂e (22,703→21,284→18,278→17,382); S3: 27,504→20,844 (unit to verify; category split = Gap).', status: 'Partial / Gap', cls: 'badge-gap' },
+        { code: 'E1-7', desc: 'Avoided-emissions study (CETIM / Carbone 4) kept strictly outside Scope 1–3 totals.', status: 'Voluntary', cls: 'badge-hypothesis' },
+        { code: 'E1-8 / E1-9', desc: 'Internal carbon pricing (E1-8) & anticipated financial effects from climate risks (E1-9).', status: 'Gap', cls: 'badge-gap' }
       ]
     },
     e2: {
@@ -36,16 +38,18 @@
       chipClass: 'chip-e2',
       maturity: 'Planned (Hypothesis)',
       maturityBadge: 'badge-partial',
-      topics: 'Pollution of air (VOCs, particulates) · Water discharges & soil contamination · Substances of concern & SVHC (REACH / PFAS). Excludes microplastics & living organisms.',
+      topics: 'Air emissions (VOCs, particulates) · Water discharges & soil contamination · Substances of concern & SVHC (REACH / PFAS). Excludes microplastics & living organisms.',
       iros: [
         { type: 'R', cls: 'iro-r', text: 'Tightening substances-of-concern rules (REACH / PFAS) on hydraulic components.' },
-        { type: 'I−', cls: 'iro-i', text: 'Industrial effluents, heat-treatment emissions & soil/water contamination risks.' }
+        { type: 'I−', cls: 'iro-i', text: 'Industrial effluents, heat-treatment emissions & soil/water pollution risks.' }
       ],
       drs: [
+        { code: 'ESRS 2 IRO-1', desc: 'Site-level pollution & substances screening.', status: 'Hypothesis', cls: 'badge-hypothesis' },
         { code: 'E2-1 / E2-2', desc: 'ISO 14001 rollout (100% by 2026) & heat-treatment robustness plan (May 2025).', status: 'Partial', cls: 'badge-partial' },
         { code: 'E2-3', desc: 'Quantitative pollution reduction targets to be structured per site.', status: 'Planned', cls: 'badge-partial' },
         { code: 'E2-4', desc: 'Pollution of air, water and soil — site-level pollutant quantification.', status: 'Gap', cls: 'badge-gap' },
-        { code: 'E2-5', desc: 'Substances of concern & very high concern (SVHC) inventory.', status: 'Gap', cls: 'badge-gap' }
+        { code: 'E2-5', desc: 'Substances of concern & very high concern (SVHC) inventory.', status: 'Gap', cls: 'badge-gap' },
+        { code: 'E2-6', desc: 'Anticipated financial effects from pollution-related risks & opportunities.', status: 'Gap', cls: 'badge-gap' }
       ]
     },
     e3: {
@@ -55,14 +59,16 @@
       chipClass: 'chip-e3',
       maturity: 'Planned (Hypothesis)',
       maturityBadge: 'badge-partial',
-      topics: 'Water consumption · Water withdrawals · Water discharges · Water storage across industrial sites.',
+      topics: 'Water consumption · Water withdrawals · Water discharges · Water storage across manufacturing sites.',
       iros: [
-        { type: 'I−', cls: 'iro-i', text: 'Industrial process water consumption & effluents, especially at arid / water-stressed sites.' }
+        { type: 'I−', cls: 'iro-i', text: 'Industrial process water consumption & discharges, especially at arid / water-stressed sites.' }
       ],
       drs: [
+        { code: 'ESRS 2 IRO-1', desc: 'Identification of water-stressed & arid manufacturing sites.', status: 'Hypothesis', cls: 'badge-hypothesis' },
         { code: 'E3-1 / E3-2', desc: 'ISO 14001 environmental management & site water stewardship actions.', status: 'Planned', cls: 'badge-partial' },
-        { code: 'E3-3', desc: 'Water reduction targets set: −30% at arid sites / −15% Group.', status: 'Target Set', cls: 'badge-available' },
-        { code: 'E3-4', desc: 'Actual site-by-site water consumption & withdrawals (KPIs due 2026–27).', status: 'Gap', cls: 'badge-gap' }
+        { code: 'E3-3', desc: 'Water reduction targets set: −30% at arid sites / −15% Group (unmeasured).', status: 'Target Set', cls: 'badge-available' },
+        { code: 'E3-4', desc: 'Water consumption & withdrawals per site (water KPIs due 2026–27).', status: 'Gap', cls: 'badge-gap' },
+        { code: 'E3-5', desc: 'Anticipated financial effects from water-related risks & opportunities.', status: 'Gap', cls: 'badge-gap' }
       ]
     },
     e5: {
@@ -72,16 +78,18 @@
       chipClass: 'chip-e5',
       maturity: 'Planned (Hypothesis)',
       maturityBadge: 'badge-partial',
-      topics: 'Resource inflows (steel, alloys, components) · Resource outflows (products, waste, recyclability).',
+      topics: 'Resource inflows (steel, castings, fluids, components) · Resource outflows (products, waste, recyclability & reman).',
       iros: [
         { type: 'R', cls: 'iro-r', text: 'Steel supply constraints & upstream raw material criticality.' },
         { type: 'O', cls: 'iro-o', text: 'Eco-design (ESPR compliance, 100% target by 2030) & after-market lifecycle extension.' }
       ],
       drs: [
+        { code: 'ESRS 2 IRO-1', desc: 'Material inflows & circularity IRO screening.', status: 'Hypothesis', cls: 'badge-hypothesis' },
         { code: 'E5-1 / E5-2', desc: 'First eco-design project launched Oct 2025; Lean logistics & QRQC.', status: 'Partial', cls: 'badge-partial' },
         { code: 'E5-3', desc: 'Target: 100% eco-designed projects by 2030.', status: 'Available', cls: 'badge-available' },
-        { code: 'E5-4', desc: 'Resource inflows (steel & component mass/recycled content tracking).', status: 'Gap', cls: 'badge-gap' },
-        { code: 'E5-5', desc: 'Waste reduced to 5,527 t (from 8,695 t); full product circularity metrics = Gap.', status: 'Partial / Gap', cls: 'badge-partial' }
+        { code: 'E5-4', desc: 'Resource inflows (steel & component mass / recycled content tracking).', status: 'Gap', cls: 'badge-gap' },
+        { code: 'E5-5', desc: 'Waste reduced to 5,527 t (from 8,695 t); product circularity outflows = Gap.', status: 'Partial / Gap', cls: 'badge-partial' },
+        { code: 'E5-6', desc: 'Anticipated financial effects from resource & circularity risks.', status: 'Gap', cls: 'badge-gap' }
       ]
     },
     s1: {
@@ -91,16 +99,19 @@
       chipClass: 'chip-s1',
       maturity: 'Consolidating (Hypothesis)',
       maturityBadge: 'badge-partial',
-      topics: 'All listed S1 sub-topics: working conditions, H&S, working time, adequate wages, social dialogue, equal treatment & skills.',
+      topics: 'ALL listed S1 sub-topics material: working conditions (time, wages, social dialogue, H&S, work-life balance), equal treatment (gender, training, inclusion) & workplace rights.',
       iros: [
-        { type: 'R', cls: 'iro-r', text: 'Workplace safety performance (LTIR) & demographic/skills continuity.' },
+        { type: 'R', cls: 'iro-r', text: 'Workplace safety performance (LTIR) & demographic / skills continuity.' },
         { type: 'O', cls: 'iro-o', text: 'Poclain Academy, DOJO, Certimetal, Verberie ergonomics & Mindset Charter (2026).' }
       ],
       drs: [
-        { code: 'S1-1 → S1-4', desc: 'Mandatory Safety Rules (11 areas), executive safety visits, Second Chances USA.', status: 'Available', cls: 'badge-available' },
+        { code: 'ESRS 2 SBM-3', desc: 'Material impacts & risks across global workforce (10 factories, 9 R&D).', status: 'Available', cls: 'badge-available' },
+        { code: 'S1-1 → S1-4', desc: 'Policies, union dialogue, Mandatory Safety Rules (11 areas), Second Chances USA, Verberie ergonomics.', status: 'Available', cls: 'badge-available' },
         { code: 'S1-5', desc: 'Targets: LTIR 0.55 · Engagement 85 · Seniors 20%.', status: 'Available', cls: 'badge-available' },
-        { code: 'S1-14', desc: 'LTIR 0.9 (confirm) · Engagement 72 · Seniors 16.5%.', status: 'Partial', cls: 'badge-partial' },
-        { code: 'S1-6 / 9 / 13 / 16', desc: 'Consolidated headcount, gender split, training hours & pay metrics.', status: 'Gap', cls: 'badge-gap' }
+        { code: 'S1-6 / S1-7 / S1-8', desc: 'Employee headcount (S1-6), non-employees (S1-7), collective bargaining % (S1-8).', status: 'Gap', cls: 'badge-gap' },
+        { code: 'S1-9 → S1-12', desc: 'Diversity: Seniors 16.5% vs 20% (gender = Gap); wages (S1-10), social protection (S1-11), disability (S1-12).', status: 'Partial / Gap', cls: 'badge-gap' },
+        { code: 'S1-13 / S1-14', desc: 'Poclain Academy / DOJO / Certimetal (hours = Gap); LTIR 0.9 (confirm) vs 0.55; Engagement 72 vs 85.', status: 'Partial', cls: 'badge-partial' },
+        { code: 'S1-15 / S1-16 / S1-17', desc: 'Work-life balance (S1-15), gender pay gap (S1-16) & incidents/complaints (S1-17).', status: 'Gap', cls: 'badge-gap' }
       ]
     },
     s2: {
@@ -115,9 +126,10 @@
         { type: 'R', cls: 'iro-r', text: 'Upstream Tier-1/2 supplier labour conditions & human rights exposure.' }
       ],
       drs: [
-        { code: 'S2-1 / S2-2', desc: 'Supplier Code of Conduct & UN Global Compact alignment (since 2024).', status: 'Partial', cls: 'badge-partial' },
-        { code: 'S2-3 / S2-4', desc: 'Supplier Portal rollout (June 2026) to structure social compliance.', status: 'Planned', cls: 'badge-partial' },
-        { code: 'S2-5 & Coverage', desc: 'Upstream supplier social coverage & unassessed S2 sub-topic blanks.', status: 'Gap', cls: 'badge-gap' }
+        { code: 'ESRS 2 SBM-3', desc: 'Upstream value chain worker risk mapping (steel, components, logistics).', status: 'Hypothesis', cls: 'badge-hypothesis' },
+        { code: 'S2-1', desc: 'Supplier Code of Conduct & UN Global Compact alignment (since 2024).', status: 'Partial', cls: 'badge-partial' },
+        { code: 'S2-2 / S2-3', desc: 'Supplier Portal rollout (June 2026) for engagement & grievance channels.', status: 'Planned', cls: 'badge-partial' },
+        { code: 'S2-4 / S2-5', desc: 'Upstream supplier social coverage, targets & unassessed S2 blanks.', status: 'Gap', cls: 'badge-gap' }
       ]
     },
     s4: {
@@ -127,13 +139,14 @@
       chipClass: 'chip-s4',
       maturity: 'Planned (Hypothesis)',
       maturityBadge: 'badge-partial',
-      topics: 'Personal health & safety of machine operators & technicians · Personal security in vehicle operations. Excludes other S4 sub-topics.',
+      topics: 'Personal health & safety of machine operators & technicians · Personal security in vehicle operations. Excludes other S4 consumer rights.',
       iros: [
         { type: 'R / O', cls: 'iro-o', text: 'Safe hydraulic & electric powertrain integration (eFlow/eWheel, software, compliance) for OEM operators.' }
       ],
       drs: [
+        { code: 'ESRS 2 SBM-3', desc: 'Downstream OEM machine operator safety & vehicle security scope.', status: 'Hypothesis', cls: 'badge-hypothesis' },
         { code: 'S4-1 / S4-2', desc: 'Product safety governance, QRQC quality loops & OEM compliance processes.', status: 'Partial', cls: 'badge-partial' },
-        { code: 'S4-3 / S4-4', desc: 'End-user safety remediation channels & eWheel POC safety validation (H2 2026).', status: 'Planned', cls: 'badge-partial' }
+        { code: 'S4-3 / S4-4 / S4-5', desc: 'Remediation channels, eWheel POC safety validation (H2 2026) & safety targets.', status: 'Planned', cls: 'badge-partial' }
       ]
     },
     g1: {
@@ -143,13 +156,16 @@
       chipClass: 'chip-g1',
       maturity: 'Consolidating (Hypothesis)',
       maturityBadge: 'badge-partial',
-      topics: 'Anti-corruption & bribery · Whistleblower protection · Payment practices & late payment to SMEs. Excludes animal welfare & lobbying.',
+      topics: 'Anti-corruption & bribery · Whistleblower protection · Payment practices & late payment to SMEs. Excludes animal welfare & political lobbying.',
       iros: [
         { type: 'R', cls: 'iro-r', text: 'Ethics & regulatory compliance, US tariffs/trade rules & SME payment discipline.' }
       ],
       drs: [
+        { code: 'ESRS 2 GOV-1', desc: '5 Board committees, 4th-gen family presidency & updated 2025 risk map.', status: 'Available', cls: 'badge-available' },
         { code: 'G1-1', desc: 'Corporate culture & Ethics & Compliance procedure (updated 2025).', status: 'Available', cls: 'badge-available' },
-        { code: 'G1-3', desc: 'Anti-corruption & whistleblower protection (case reporting metrics = Gap).', status: 'Partial / Gap', cls: 'badge-partial' },
+        { code: 'G1-2', desc: 'Supplier relationship management & Supplier Portal (June 2026).', status: 'Partial', cls: 'badge-partial' },
+        { code: 'G1-3 / G1-4', desc: 'Anti-corruption & whistleblower protection (case & incident metrics = Gap).', status: 'Partial / Gap', cls: 'badge-gap' },
+        { code: 'G1-5', desc: 'Political influence & lobbying activities.', status: 'Not Material', cls: 'badge-hypothesis' },
         { code: 'G1-6', desc: 'Payment practices & late payment days to SMEs.', status: 'Gap', cls: 'badge-gap' }
       ]
     },
@@ -160,14 +176,15 @@
       chipClass: 'chip-esrs2',
       maturity: 'Mandatory Cross-Cutting',
       maturityBadge: 'badge-available',
-      topics: 'Governance, Strategy & Business Model, Value Chain, Double Materiality & IRO Management.',
+      topics: 'Basis for Preparation, Governance, Strategy & Business Model, Value Chain, Double Materiality & IRO Management.',
       iros: [
         { type: 'R / O', cls: 'iro-o', text: 'Group-wide Board oversight, updated 2025 risk map & NEW!GEN 2030 alignment.' }
       ],
       drs: [
+        { code: 'BP-1 / BP-2', desc: 'Pre-CSRD voluntary reporting boundary & progressive alignment basis.', status: 'Partial', cls: 'badge-partial' },
         { code: 'GOV-1 → GOV-5', desc: '4th-gen family presidency (2025), 5 Board committees, Management Committee, Ethics & risk map.', status: 'Available', cls: 'badge-available' },
-        { code: 'SBM-1 → SBM-3', desc: '10 factories, 9 R&D centres, 3 continents, local-for-local & upstream/downstream LCA.', status: 'Available', cls: 'badge-available' },
-        { code: 'IRO-1 / IRO-2', desc: 'DMA (8 material topics) & IRO register (to validate); engagement frequency = Gap.', status: 'Hypothesis', cls: 'badge-hypothesis' }
+        { code: 'SBM-1 → SBM-3', desc: '10 factories, 9 R&D centres, 3 continents, local-for-local, −10% YoY volume, upstream/downstream LCA.', status: 'Available', cls: 'badge-available' },
+        { code: 'IRO-1 / IRO-2', desc: 'DMA (8 material standards; E4/S3 non-material) & IRO register (to validate); engagement frequency = Gap.', status: 'Hypothesis', cls: 'badge-hypothesis' }
       ]
     },
     'non-esrs': {
@@ -201,7 +218,7 @@
       drs: [
         { code: 'Decision 1', desc: 'Validate Double Materiality scores (8 topics) & IRO register.', status: '30 Days', cls: 'badge-hypothesis' },
         { code: 'Decision 2', desc: 'Nominate ESRS topic & DR owners across Operations, HR, Procurement, R&D.', status: 'Q1 2026', cls: 'badge-available' },
-        { code: 'Decision 3', desc: 'Approve pre-CSRD reporting boundary, Scope 3 / LTIR fixes & 42 milestones.', status: 'Q2 2026', cls: 'badge-partial' }
+        { code: 'Decision 3', desc: 'Approve pre-CSRD reporting boundary, Scope 3 / LTIR fixes & 42 CSR milestones.', status: 'Q2 2026', cls: 'badge-partial' }
       ]
     }
   };
@@ -222,7 +239,6 @@
     popover.style.zIndex = '9999';
     container.appendChild(popover);
 
-    // Keep open if user hovers onto pinned popover
     popover.addEventListener('mouseenter', function() {
       if (hideTimer) clearTimeout(hideTimer);
     });
@@ -265,12 +281,12 @@
         '<div class="esrs-pop-iro-list">' + iroHtml + '</div>' +
       '</div>' +
       '<div class="esrs-pop-section">' +
-        '<div class="esrs-pop-label"><span>ESRS Disclosure Requirements (FY2025 Status)</span></div>' +
+        '<div class="esrs-pop-label"><span>Complete ESRS Disclosure Requirements (FY2025 Status)</span></div>' +
         '<div class="esrs-pop-dr-list">' + drHtml + '</div>' +
       '</div>' +
       '<div class="esrs-pop-hint">' +
         '<span>' + (isPinned ? 'Pinned — click outside or press Esc to close' : 'Click chip to pin · Hover highlights linked elements') + '</span>' +
-        '<span>ESRS-Aligned</span>' +
+        '<span>ESRS Set 1 Aligned</span>' +
       '</div>'
     );
   }
@@ -286,10 +302,9 @@
     var chLeft = (chRect.left - cRect.left) / scale;
     var chRight = (chRect.right - cRect.left) / scale;
     var chTop = (chRect.top - cRect.top) / scale;
-    var chBottom = (chRect.bottom - cRect.top) / scale;
 
-    var popW = popover.offsetWidth || 480;
-    var popH = popover.offsetHeight || 360;
+    var popW = popover.offsetWidth || 520;
+    var popH = popover.offsetHeight || 420;
 
     // Place just beside the chip (to the right if space allows, else to the left)
     var left = chRight + 14;
